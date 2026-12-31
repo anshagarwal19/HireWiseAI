@@ -1,0 +1,74 @@
+# HireWise AI
+
+A hiring platform powered by AI for candidate analysis, interview scheduling, and onboarding.
+
+## 📦 One-Click Setup
+
+### Prerequisites & Versions
+
+- **OS**: Windows 10/11
+- **Node.js**: >= 18 (LTS)
+- **Python**: >= 3.10
+- **MongoDB**: >= 6.0 (local or Atlas cloud)
+- **Git**: >= 2.0
+
+### start_hirewise.bat Script
+
+Run `start_hirewise.bat` from the project root to:
+
+1. Check that Python, Node.js, and npm are available.
+2. Create missing `.env` files from the examples.
+3. Install backend and frontend dependencies.
+4. Start FastAPI at `http://localhost:8000` and Vite at `http://localhost:5173` in separate windows.
+5. Open the frontend in your browser.
+
+The backend health endpoint works without MongoDB or AI credentials. Configure `MONGODB_URI`
+and `GEMINI_API_KEY` in `backend\.env` to enable database-backed and AI features.
+The backend root (`http://localhost:8000/`) returns API information; use
+`http://localhost:5173/` for the frontend and `http://localhost:8000/docs` for API documentation.
+
+#### Prerequisites
+
+- **Python >= 3.10** from https://python.org (add to PATH during installation)
+- **Node.js >= 18** and **npm** from https://nodejs.org
+- **MongoDB** - either local (Community Edition, service running) or Atlas cloud cluster
+- **Git** - optional for cloning, but the script assumes the project is already on disk
+
+#### MongoDB Setup
+
+- **Local**: Install MongoDB Community Edition, start the service, use connection string `mongodb://localhost:27017/hirewise`
+- **Cloud (Atlas)**: 
+  1. Go to [mongodb.com/atlas](https://www.mongodb.com/atlas)
+  2. Create a free cluster
+  2. Click "Connect" → "Driver" → "Python"
+  3. Copy the connection string (replace `<password>` with your secure password)
+  3. Set `MONGODB_URI` in `backend\.env`
+
+#### Running the Script
+
+1. Double-click `start_hirewise.bat` or run it from a Command Prompt.
+2. The script installs dependencies and starts both servers.
+3. A browser window opens to `http://localhost:5173`.
+
+You can also start the frontend from the project root with `npm run dev` and build it with
+`npm run build`. Start the backend from `backend` with
+`venv\Scripts\python.exe -m uvicorn app.main:app --reload`.
+
+#### Stopping the App
+
+- Press **Ctrl+C** in the **Backend** server window (the one running uvicorn)
+- Press **Ctrl+C** in the **Frontend** server window (the one running npm run dev)
+- Both windows will close, and the platform will shut down gracefully
+
+### Verifying the Script Works
+
+- **First run**: The script creates `backend\venv`, installs packages, creates missing environment files, and starts both servers.
+- **Later runs**: The script reuses the virtual environment and updates installed dependencies before starting both servers.
+
+### Requirements File
+
+- `backend\requirements.txt`: `fastapi`, `uvicorn`, `pydantic-settings`, `python-dotenv`
+
+### License
+
+MIT License - see accompanying LICENSE file for details.

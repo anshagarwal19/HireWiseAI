@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: hirewise-api
+    runtime: python
+    rootDir: backend
+    plan: free
+
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.11"
+      # Set these secret/env values in the Render Dashboard (never commit to git):
+      # - MONGODB_URI
+      # - MONGODB_DB_NAME
+      # - GEMINI_API_KEY
+      # - FI_API_KEY (optional)
+      # - FI_SECRET_KEY (optional)
+      # - FRONTEND_ORIGIN (your Vercel frontend URL, without trailing slash)
+      # - DEMO_ACCESS_KEY (optional)
+
+    autoDeploy: true

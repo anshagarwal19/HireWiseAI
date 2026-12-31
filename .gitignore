@@ -1,0 +1,29 @@
+# Logs
+logs/
+*.log
+
+# Dependencies
+node_modules/
+venv/
+.venv/
+env/
+.env
+
+# Build Output
+dist/
+build/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Generated evaluation reports
+backend/app/evaluation/reports/
+
+# Local env overrides
+*.local
+
+# IDE/OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

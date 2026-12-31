@@ -1,0 +1,305 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  /* Ivory & Forest Design System */
+  --c-canvas: 245 243 234;          /* #F5F3EA Warm Ivory */
+  --c-stone: 237 235 224;           /* #EDEBE0 Recessed Ivory */
+  --c-surface: 255 254 249;         /* #FFFEF9 Soft Cream */
+  --c-ink: 32 39 34;                /* #202722 Rich Charcoal */
+  --c-muted: 119 125 117;           /* #777D75 Secondary Text */
+  --c-hairline: 228 227 217;        /* #E4E3D9 Subtle Border */
+  --c-hairline-hover: 209 207 194;  /* #D1CFC2 Hover Border */
+
+  /* Primary Brand — Deep Forest Green */
+  --c-forest: 23 60 50;             /* #173C32 */
+  --c-forest-hover: 16 45 37;       /* #102D25 */
+  --c-forest-soft: 235 241 236;     /* #EBF1EC */
+  --c-forest-border: 199 214 203;   /* #C7D6CB */
+
+  /* Secondary Green — Muted Sage & Success */
+  --c-muted-sage: 168 185 162;      /* #A8B9A2 */
+  --c-success: 82 123 96;           /* #527B60 */
+  --c-warning: 197 154 85;          /* #C59A55 */
+
+  /* Semantic aliases mapped to Ivory & Forest */
+  --c-sage: 23 60 50;               /* #173C32 Deep Forest Green */
+  --c-sage-hover: 16 45 37;         /* #102D25 */
+  --c-sage-deep: 23 60 50;          /* #173C32 */
+  --c-sage-soft: 235 241 236;       /* #EBF1EC */
+  --c-sage-border: 199 214 203;     /* #C7D6CB */
+
+  /* Accent — Soft Champagne Gold */
+  --c-bronze: 197 164 109;          /* #C5A46D */
+  --c-bronze-hover: 176 142 86;     /* #B08E56 */
+  --c-bronze-deep: 140 107 53;      /* #8C6B35 text-safe gold */
+  --c-bronze-soft: 247 241 229;     /* #F7F1E5 */
+  --c-bronze-border: 229 214 184;   /* #E5D6B8 */
+
+  /* Error — Muted Terracotta */
+  --c-rust: 185 94 87;              /* #B95E57 */
+  --c-rust-hover: 158 76 70;        /* #9E4C46 */
+  --c-rust-soft: 250 241 239;       /* #FAF1EF */
+  --c-rust-border: 232 203 199;     /* #E8CBC7 */
+
+  /* Neutral Ivory Sidebar */
+  --c-sidebar: 239 236 225;         /* #EFECE1 */
+  --c-sidebar-border: 226 223 211;  /* #E2DFD3 */
+  --c-sidebar-hover: 231 228 215;   /* #E7E4D7 */
+  --c-sidebar-text: 32 39 34;       /* #202722 */
+  --c-sidebar-muted: 108 115 107;   /* #6C736B */
+
+  /* Deep Charcoal accents (avatars, overlays, legacy refs) */
+  --c-charcoal: 23 60 50;           /* #173C32 */
+  --c-charcoal-elevated: 31 74 62;  /* #1F4A3E */
+  --c-charcoal-border: 42 87 74;    /* #2A574A */
+  --c-charcoal-text: 245 243 234;   /* #F5F3EA */
+  --c-charcoal-muted: 182 195 185;  /* #B6C3B9 */
+
+  --c-scroll-thumb: 214 211 199;
+  --c-scroll-thumb-hover: 188 184 169;
+  --shadow-card: 0 1px 2px 0 rgba(23, 60, 50, 0.03), 0 1px 4px 0 rgba(32, 39, 34, 0.025);
+  --shadow-card-hover: 0 6px 18px -6px rgba(23, 60, 50, 0.09), 0 2px 4px -1px rgba(32, 39, 34, 0.03);
+  --shadow-popover: 0 16px 36px -8px rgba(23, 60, 50, 0.14), 0 4px 10px -2px rgba(32, 39, 34, 0.04);
+  --topbar-bg: rgba(245, 243, 234, 0.88);
+  --chart-muted: #CBC9BD;
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23777D75' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+html.dark {
+  color-scheme: dark;
+  /* Harmonious Deep Forest Dark Mode */
+  --c-canvas: 20 26 23;             /* #141A17 */
+  --c-stone: 31 40 35;              /* #1F2823 */
+  --c-surface: 26 34 30;            /* #1A221E */
+  --c-ink: 238 235 224;             /* #EEEBE0 */
+  --c-muted: 158 167 159;           /* #9EA79F */
+  --c-hairline: 43 55 48;           /* #2B3730 */
+  --c-hairline-hover: 62 79 69;     /* #3E4F45 */
+
+  --c-forest: 146 177 152;          /* #92B198 */
+  --c-forest-hover: 168 195 173;    /* #A8C3AD */
+  --c-forest-soft: 31 46 38;        /* #1F2E26 */
+  --c-forest-border: 52 75 62;      /* #344B3E */
+
+  --c-muted-sage: 146 177 152;
+  --c-success: 118 166 134;
+  --c-warning: 209 170 105;
+
+  --c-sage: 146 177 152;
+  --c-sage-hover: 168 195 173;
+  --c-sage-deep: 185 208 189;
+  --c-sage-soft: 31 46 38;
+  --c-sage-border: 52 75 62;
+
+  --c-bronze: 209 175 117;          /* #D1AF75 */
+  --c-bronze-hover: 197 164 109;
+  --c-bronze-deep: 226 198 148;
+  --c-bronze-soft: 43 37 26;
+  --c-bronze-border: 76 64 43;
+
+  --c-rust: 214 126 119;            /* #D67E77 */
+  --c-rust-hover: 198 106 99;
+  --c-rust-soft: 46 31 30;
+  --c-rust-border: 84 54 51;
+
+  --c-sidebar: 16 22 19;            /* #101613 */
+  --c-sidebar-border: 35 46 40;     /* #232E28 */
+  --c-sidebar-hover: 26 36 31;      /* #1A241F */
+  --c-sidebar-text: 238 235 224;
+  --c-sidebar-muted: 149 159 151;
+
+  --c-charcoal: 29 66 55;           /* #1D4237 */
+  --c-charcoal-elevated: 37 82 69;
+  --c-charcoal-border: 50 99 84;
+  --c-charcoal-text: 245 243 234;
+  --c-charcoal-muted: 170 185 173;
+
+  --c-scroll-thumb: 53 66 59;
+  --c-scroll-thumb-hover: 71 88 79;
+  --shadow-card: 0 1px 2px 0 rgba(0, 0, 0, 0.28), 0 1px 4px 0 rgba(0, 0, 0, 0.16);
+  --shadow-card-hover: 0 8px 22px -6px rgba(0, 0, 0, 0.45), 0 2px 4px 0 rgba(0, 0, 0, 0.22);
+  --shadow-popover: 0 18px 42px -6px rgba(0, 0, 0, 0.56), 0 4px 10px -2px rgba(0, 0, 0, 0.25);
+  --topbar-bg: rgba(20, 26, 23, 0.88);
+  --chart-muted: #46524B;
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239EA79F' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+@layer base {
+  html {
+    background-color: rgb(var(--c-canvas));
+    color: rgb(var(--c-ink));
+    font-family: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-canvas text-ink font-sans antialiased selection:bg-sage-soft selection:text-ink;
+    line-height: 1.55;
+    transition: background-color 260ms ease, color 260ms ease;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Plus Jakarta Sans', 'DM Sans', system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  *:focus-visible {
+    outline: 2px solid rgb(var(--c-forest));
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .font-metric {
+    font-family: 'Plus Jakarta Sans', 'DM Sans', system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .card-editorial {
+    @apply bg-surface border border-hairline rounded-card shadow-card transition-colors duration-200;
+  }
+
+  .card-editorial-interactive {
+    @apply bg-surface border border-hairline rounded-card shadow-card transition-all duration-200 hover:shadow-card-hover;
+  }
+
+  .card-editorial-interactive:hover {
+    border-color: rgb(var(--c-hairline-hover));
+  }
+
+  .input-editorial {
+    @apply w-full bg-surface border border-hairline rounded-control px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/75 transition-all duration-150 focus:outline-none focus:border-forest focus:ring-2 focus:ring-forest/15;
+  }
+
+  .label-editorial {
+    @apply block font-display text-[11px] font-semibold uppercase tracking-[0.07em] text-muted mb-2;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-control bg-forest text-[#FFFEF9] px-4 py-2.5 font-display text-sm font-medium shadow-[0_1px_2px_rgba(23,60,50,0.16)] transition-all duration-150 hover:bg-forest-hover active:scale-[0.985] disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100;
+  }
+
+  html.dark .btn-primary {
+    color: #101613;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-control bg-surface border border-hairline text-forest px-4 py-2.5 font-display text-sm font-medium transition-all duration-150 hover:bg-stone/75 active:scale-[0.985] disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100;
+  }
+
+  .btn-secondary:hover {
+    border-color: rgb(var(--c-hairline-hover));
+  }
+
+  .btn-destructive {
+    @apply inline-flex items-center justify-center gap-2 rounded-control bg-rust-soft border border-rust-border text-rust px-4 py-2.5 font-display text-sm font-medium transition-all duration-150 hover:bg-rust hover:text-white active:scale-[0.985] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .glass-topbar {
+    background-color: var(--topbar-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: background-color 260ms ease, border-color 260ms ease;
+  }
+
+  .nav-item-active {
+    @apply bg-forest text-[#FFFEF9] shadow-[0_2px_8px_-2px_rgba(23,60,50,0.28)];
+  }
+
+  html.dark .nav-item-active {
+    background-color: rgba(146, 177, 152, 0.16);
+    color: #EEEBE0;
+    box-shadow: none;
+  }
+}
+
+/* Custom select chevron (unlayered so browser UA arrow is reliably suppressed) */
+select.input-editorial {
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
+  background-image: var(--select-chevron);
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1rem;
+  padding-right: 2.35rem;
+  cursor: pointer;
+}
+
+select.input-editorial::-ms-expand {
+  display: none;
+}
+
+select.input-editorial::picker-icon {
+  display: none;
+}
+
+/* Creative radial View Transitions API theme reveal */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--c-scroll-thumb));
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--c-scroll-thumb-hover));
+}
+
+/* Smooth disclosure styling */
+details > summary {
+  list-style: none;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Line clamp helper */
+.truncated-line {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+pydantic-settings
+python-dotenv
+pymongo>=4.9
+google-genai>=3.6.1,<4
+traceAI-google-genai==0.1.5
+fi-instrumentation-otel==1.5.2
+pdfplumber
+python-docx
+python-multipart
+email-validator

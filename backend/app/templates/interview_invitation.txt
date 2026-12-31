@@ -1,0 +1,12 @@
+Subject: Interview invitation for {job_title}
+
+Hi {candidate_name},
+
+We'd like to invite you to interview for the {job_title} position.
+
+Proposed interview date: {interview_date}
+
+Please reply to this email to confirm your availability. The interview time and meeting details will be shared after confirmation.
+
+Regards,
+Hiring Team
