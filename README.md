@@ -65,6 +65,17 @@ You can also start the frontend from the project root with `npm run dev` and bui
   uses this value for CORS.
 - Rebuild and redeploy the frontend after changing `VITE_API_BASE_URL`. It is a public
   URL, not a secret.
+- Configure Supabase Auth and set frontend build variables `VITE_SUPABASE_URL` and
+  `VITE_SUPABASE_ANON_KEY` to the project's URL and publishable/anon key. Set backend
+  `SUPABASE_URL` to the same project URL. The backend verifies bearer access tokens
+  against Supabase signing keys and scopes MongoDB records by the verified Supabase user ID.
+- For a one-time migration of existing unowned records, set backend
+  `LEGACY_DATA_OWNER_ID` to the intended HR user's Supabase Auth UUID and restart the API.
+  Verify the migration log, then remove that variable and restart. Without this explicit
+  migration, old records without an owner remain inaccessible to authenticated users.
+- Existing globally unique candidate-email indexes are replaced at startup with
+  per-account uniqueness. Ensure the backend database user has permission to drop/create
+  indexes during the first authenticated deployment.
 
 During local development, frontend requests stay on `/api` and Vite proxies them to the
 backend URL in `frontend\.env` (default: `http://127.0.0.1:8000`).

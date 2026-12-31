@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Routes, Route, NavLink, useLocation } from 'react-router-dom';
-import { LayoutDashboard, FileUp, Users, Calendar, UserCheck, Menu, X } from 'lucide-react';
+import { LayoutDashboard, FileUp, Users, Calendar, UserCheck, Menu, X, LogOut } from 'lucide-react';
 import Dashboard from '../pages/Dashboard';
 import UploadAnalyze from '../pages/UploadAnalyze';
 import Candidates from '../pages/Candidates';
@@ -8,11 +8,13 @@ import Interviews from '../pages/Interviews';
 import Onboarding from '../pages/Onboarding';
 import { Toaster } from './ui';
 import ThemeToggle from './ThemeToggle';
+import { useAuth } from '../auth/AuthContext';
 
 export default function Layout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const location = useLocation();
   const mainRef = useRef(null);
+  const { user, signOut } = useAuth();
 
   useEffect(() => {
     mainRef.current?.scrollTo({ top: 0, behavior: 'auto' });
@@ -189,9 +191,18 @@ export default function Layout() {
               Automated Hiring Platform
             </span>
             <ThemeToggle />
-            <div className="w-8 h-8 rounded-full bg-forest text-[#FFFEF9] dark:text-[#101613] flex items-center justify-center font-display text-[11px] font-semibold tracking-wide ring-1 ring-gold/45">
-              HW
-            </div>
+            <span className="hidden sm:block max-w-[180px] truncate text-xs text-muted">
+              {user?.email}
+            </span>
+            <button
+              type="button"
+              onClick={() => signOut().catch((error) => console.error('Sign out failed:', error))}
+              aria-label="Sign out"
+              title="Sign out"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-hairline text-muted hover:bg-rust-soft hover:text-rust"
+            >
+              <LogOut className="h-4 w-4" />
+            </button>
           </div>
         </header>
 

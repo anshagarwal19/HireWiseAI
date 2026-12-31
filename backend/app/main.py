@@ -9,6 +9,7 @@ from pymongo.errors import DuplicateKeyError
 from typing import List, Optional, Any
 
 from app.core.config import settings
+from app.core.auth import SupabaseAuthMiddleware
 from app.db.database import close_database, get_database
 from app.services.matcher import evaluate_candidate
 from app.services.ranking import (
@@ -184,10 +185,50 @@ async def lifespan(app: FastAPI):
         if not settings.MONGODB_URI:
             raise RuntimeError("MONGODB_URI is not configured")
         db = get_database()
+        legacy_owner_id = settings.LEGACY_DATA_OWNER_ID.strip()
+        if legacy_owner_id:
+            migrated = 0
+            for collection_name in (
+                "jobs",
+                "candidates",
+                "evaluations",
+                "interviews",
+                "onboarding",
+                "recruiter_memory",
+                "runs",
+            ):
+                result = await db[collection_name].update_many(
+                    {"owner_id": {"$exists": False}},
+                    {"$set": {"owner_id": legacy_owner_id}},
+                )
+                migrated += result.modified_count
+            logger.warning(
+                "Assigned %s legacy records to the configured Supabase user.",
+                migrated,
+            )
+            logger.warning("Remove LEGACY_DATA_OWNER_ID after this one-time migration.")
+        for collection_name in (
+            "jobs",
+            "candidates",
+            "evaluations",
+            "interviews",
+            "onboarding",
+            "recruiter_memory",
+            "runs",
+        ):
+            await db[collection_name].create_index([("owner_id", ASCENDING)])
         # Jobs indexes
         await db.jobs.create_index([("title", ASCENDING)], unique=False)
-        # Candidates indexes - email must be unique
-        await db.candidates.create_index([("email", ASCENDING)], unique=True)
+        # Candidate emails are unique per authenticated HR account.
+        candidate_indexes = await db.candidates.index_information()
+        email_index = candidate_indexes.get("email_1")
+        if email_index and email_index.get("key") == [("email", ASCENDING)]:
+            await db.candidates.drop_index("email_1")
+        await db.candidates.create_index(
+            [("owner_id", ASCENDING), ("email", ASCENDING)],
+            unique=True,
+            name="unique_owner_candidate_email",
+        )
         # Evaluations indexes
         await db.evaluations.create_index(
             [("job_id", ASCENDING), ("candidate_id", ASCENDING)],
@@ -207,8 +248,8 @@ async def lifespan(app: FastAPI):
             name="unique_job_candidate_onboarding",
         )
         print("Database indexes created successfully")
-    except Exception as e:
-        print(f"Warning: Could not create indexes: {e}")
+    except Exception:
+        logger.exception("Could not migrate legacy records or create database indexes.")
     
     # Initialize Future AGI tracing and guardrails
     await init_future_agi_tracing()
@@ -247,6 +288,7 @@ from bson import ObjectId
 
 app = FastAPI(title="HireWise API", lifespan=lifespan)
 
+app.add_middleware(SupabaseAuthMiddleware)
 
 # CORS middleware
 app.add_middleware(

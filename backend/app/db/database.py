@@ -2,6 +2,8 @@ from pymongo import AsyncMongoClient
 from typing import Optional
 
 from app.core.config import settings
+from app.core.auth import current_owner_id
+from app.db.tenant import TenantDatabase
 
 client: Optional[AsyncMongoClient] = None
 
@@ -16,7 +18,9 @@ def get_database():
             settings.MONGODB_URI,
             serverSelectionTimeoutMS=3000,
         )
-    return client[settings.mongo_db_name]
+    database = client[settings.mongo_db_name]
+    owner_id = current_owner_id.get()
+    return TenantDatabase(database, owner_id) if owner_id else database
 
 
 async def close_database():

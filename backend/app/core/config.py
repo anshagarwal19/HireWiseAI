@@ -7,6 +7,9 @@ class Settings(BaseSettings):
     MONGODB_URI: str = ""
     MONGODB_DB_NAME: str = "hirewise"
     GEMINI_API_KEY: str = ""
+    SUPABASE_URL: str = ""
+    SUPABASE_JWT_SECRET: str = ""
+    LEGACY_DATA_OWNER_ID: str = ""
     GEMINI_API_BASE_URL: str = "https://generativelanguage.googleapis.com"
     GEMINI_MODEL: str = "gemini-3.8-flash"
     GEMINI_FALLBACK_MODEL: str = "gemini-3.6-flash"
@@ -20,7 +23,6 @@ class Settings(BaseSettings):
     SMTP_USE_STARTTLS: bool = True
     INTERVIEW_TIMEZONE: str = "Asia/Kolkata"
     FRONTEND_ORIGIN: str = "http://localhost:5173"
-    DEMO_ACCESS_KEY: str = "demo-key-12345"
 
     model_config = SettingsConfigDict(
         env_file=Path(__file__).resolve().parents[2] / ".env",
