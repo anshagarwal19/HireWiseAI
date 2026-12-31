@@ -54,6 +54,21 @@ You can also start the frontend from the project root with `npm run dev` and bui
 `npm run build`. Start the backend from `backend` with
 `venv\Scripts\python.exe -m uvicorn app.main:app --reload`.
 
+### Deploying Frontend and Backend
+
+- Set `VITE_API_BASE_URL` in the frontend hosting provider's **build environment** to the
+  public HTTPS origin of the deployed backend (for example, `https://api.example.com`).
+  Vite embeds this value into the frontend build; do not use `localhost` or `127.0.0.1`
+  for a public deployment.
+- Set `FRONTEND_ORIGIN` in the backend environment to the frontend's exact public origin
+  (for example, `https://hirewise.example.com`, with no path or trailing slash). The API
+  uses this value for CORS.
+- Rebuild and redeploy the frontend after changing `VITE_API_BASE_URL`. It is a public
+  URL, not a secret.
+
+During local development, frontend requests stay on `/api` and Vite proxies them to the
+backend URL in `frontend\.env` (default: `http://127.0.0.1:8000`).
+
 #### Stopping the App
 
 - Press **Ctrl+C** in the **Backend** server window (the one running uvicorn)

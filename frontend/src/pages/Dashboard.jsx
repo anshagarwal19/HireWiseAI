@@ -18,7 +18,8 @@ import {
   Trash2,
 } from 'lucide-react';
 import { useToast } from '../components/ui';
-import { apiFetch } from "../api";
+import { apiFetch } from '../api';
+
 const SCORE_BUCKETS = [
   { label: '0–20', min: 0, max: 20 },
   { label: '21–40', min: 21, max: 40 },
@@ -259,7 +260,7 @@ export default function Dashboard() {
           const jid = getId(job);
           if (!jid) return [];
           try {
-            const res = await fetch(`/api/jobs/${jid}/rankings`);
+            const res = await apiFetch(`/api/jobs/${jid}/rankings`);
             if (!res.ok) return [];
             const data = await res.json();
             const list = Array.isArray(data?.rankings) ? data.rankings : [];
@@ -310,7 +311,7 @@ export default function Dashboard() {
 
     setIsDeletingCandidate(true);
     try {
-      const response = await fetch(`/api/candidates/${candidateToDelete.id}`, {
+      const response = await apiFetch(`/api/candidates/${candidateToDelete.id}`, {
         method: 'DELETE',
       });
       const data = await response.json().catch(() => ({}));

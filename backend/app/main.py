@@ -230,7 +230,19 @@ from app.models.candidates import (
     ResumeTimelineEntry,
 )
 from app.models.evaluations import Evaluation, EvaluationCreate, EvaluationResponse, EvaluationFlags, ScoreBreakdown, RankingExplanation, SkillMatch, ReEvaluationInput
-from app.models.interviews import Interview, InterviewQuestion, InterviewResponse, InterviewCreate, Onboarding, OnboardingCreate, OnboardingResponse, HiringDecision, OnboardingTask, OnboardingTaskResponse, DecisionInput
+from app.models.interviews import (
+    Interview,
+    InterviewQuestion,
+    InterviewResponse,
+    InterviewCreate,
+    Onboarding,
+    OnboardingCreate,
+    OnboardingResponse,
+    HiringDecision,
+    OnboardingTask,
+    OnboardingTaskResponse,
+    DecisionInput,
+)
 from bson import ObjectId
 
 app = FastAPI(title="HireWise API", lifespan=lifespan)

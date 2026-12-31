@@ -1,13 +1,10 @@
-const API_BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL || ""
-).replace(/\/+$/, "");
+const configuredApiBaseUrl = import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, '') || '';
+const apiBaseUrl = import.meta.env.DEV ? '' : configuredApiBaseUrl;
 
-console.log("API BASE URL:", API_BASE_URL);
+export function apiFetch(path, options) {
+  if (import.meta.env.PROD && !apiBaseUrl) {
+    throw new Error('VITE_API_BASE_URL must be set to the deployed backend URL.');
+  }
 
-export const apiFetch = (endpoint, options = {}) => {
-  const url = `${API_BASE_URL}${endpoint}`;
-
-  console.log("API REQUEST:", url);
-
-  return fetch(url, options);
-};
+  return fetch(`${apiBaseUrl}${path}`, options);
+}

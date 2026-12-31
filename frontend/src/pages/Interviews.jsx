@@ -9,6 +9,7 @@ import {
   Users,
 } from 'lucide-react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import { apiFetch } from '../api';
 
 function formatDate(value) {
   if (!value) return 'Date unavailable';
@@ -35,7 +36,7 @@ export default function Interviews() {
 
     const loadJobs = async () => {
       try {
-        const response = await fetch('/api/jobs');
+        const response = await apiFetch('/api/jobs');
         const data = await response.json().catch(() => []);
         if (!response.ok) {
           throw new Error(data.detail || `Failed to load jobs (HTTP ${response.status})`);
@@ -68,7 +69,7 @@ export default function Interviews() {
       setInterviews([]);
       setInterviewsError('');
       try {
-        const response = await fetch(`/api/jobs/${selectedJobId}/interviews`);
+        const response = await apiFetch(`/api/jobs/${selectedJobId}/interviews`);
         const data = await response.json().catch(() => ({}));
         if (!response.ok) {
           throw new Error(data.detail || `Failed to load interviews (HTTP ${response.status})`);

@@ -6,6 +6,7 @@ import {
   Users2, MapPin
 } from 'lucide-react';
 import { Button, useToast } from '../components/ui';
+import { apiFetch } from '../api';
 
 export default function Candidates() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -40,7 +41,7 @@ export default function Candidates() {
     setIsLoading(true);
     setError(null);
     try {
-      const res = await fetch(`/api/jobs/${jobId}/rankings`);
+      const res = await apiFetch(`/api/jobs/${jobId}/rankings`);
       if (!res.ok) {
         const errData = await res.json();
         throw new Error(errData.detail || 'Failed to fetch rankings');
@@ -106,7 +107,7 @@ export default function Candidates() {
   // Fetch hired status for a candidate
   const fetchHiredStatus = async (candidateId) => {
     try {
-      const res = await fetch(`/api/jobs/${selectedJobId}/candidates/${candidateId}/decision`);
+      const res = await apiFetch(`/api/jobs/${selectedJobId}/candidates/${candidateId}/decision`);
       if (!res.ok) return null;
       const data = await res.json();
       return data.decision || null;
@@ -126,7 +127,7 @@ export default function Candidates() {
     setShowDecisionDialog(false);
     setIsLoading(true);
     try {
-      const res = await fetch(`/api/jobs/${selectedJobId}/candidates/${candidateId}/decision`, {
+      const res = await apiFetch(`/api/jobs/${selectedJobId}/candidates/${candidateId}/decision`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status: decisionStatus }),
@@ -161,7 +162,7 @@ export default function Candidates() {
     setInterviewQuestions([]);
     
     try {
-      const res = await fetch(`/api/jobs/${selectedJobId}/candidates/${candidateId}/interview`, {
+      const res = await apiFetch(`/api/jobs/${selectedJobId}/candidates/${candidateId}/interview`, {
         method: 'POST',
       });
       const data = await res.json().catch(() => ({}));
@@ -189,7 +190,7 @@ export default function Candidates() {
       const candidateName =
         rankings.find((candidate) => candidate.candidateId === candidateId)?.candidateName || candidateId;
       try {
-        const response = await fetch(
+        const response = await apiFetch(
           `/api/jobs/${selectedJobId}/candidates/${candidateId}/interview`,
           { method: 'POST' }
         );
@@ -232,7 +233,7 @@ export default function Candidates() {
     const failures = [];
     for (const candidateId of selectedCandidates) {
       try {
-        const decisionResponse = await fetch(
+        const decisionResponse = await apiFetch(
           `/api/jobs/${selectedJobId}/candidates/${candidateId}/decision`,
           {
             method: 'PUT',
@@ -245,7 +246,7 @@ export default function Candidates() {
           throw new Error(decisionData.detail || `Hiring decision failed (HTTP ${decisionResponse.status})`);
         }
 
-        const onboardingResponse = await fetch(
+        const onboardingResponse = await apiFetch(
           `/api/jobs/${selectedJobId}/candidates/${candidateId}/onboarding`,
           { method: 'PUT' }
         );
@@ -288,7 +289,7 @@ export default function Candidates() {
     setShowRegenerateConfirm(false);
     setIsLoading(true);
     try {
-      const res = await fetch(
+      const res = await apiFetch(
         `/api/jobs/${selectedJobId}/candidates/${candidateId}/interview?force=true`,
         {
         method: 'POST',
@@ -326,7 +327,7 @@ export default function Candidates() {
 
   useEffect(() => {
     let active = true;
-    fetch('/api/jobs')
+    apiFetch('/api/jobs')
       .then(async (response) => {
         const data = await response.json().catch(() => []);
         if (!response.ok) {

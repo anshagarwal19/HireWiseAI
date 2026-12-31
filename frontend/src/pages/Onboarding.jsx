@@ -7,6 +7,7 @@ import {
   UserCheck,
 } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
+import { apiFetch } from '../api';
 
 function formatDate(value) {
   if (!value) return 'Date unavailable';
@@ -34,7 +35,7 @@ export default function Onboarding() {
 
     const loadJobs = async () => {
       try {
-        const response = await fetch('/api/jobs');
+        const response = await apiFetch('/api/jobs');
         const data = await response.json().catch(() => []);
         if (!response.ok) {
           throw new Error(data.detail || `Failed to load jobs (HTTP ${response.status})`);
@@ -67,7 +68,7 @@ export default function Onboarding() {
       setChecklists([]);
       setChecklistsError('');
       try {
-        const response = await fetch(`/api/jobs/${selectedJobId}/onboarding`);
+        const response = await apiFetch(`/api/jobs/${selectedJobId}/onboarding`);
         const data = await response.json().catch(() => ({}));
         if (!response.ok) {
           throw new Error(data.detail || `Failed to load onboarding (HTTP ${response.status})`);
@@ -113,7 +114,7 @@ export default function Onboarding() {
     setActionError('');
 
     try {
-      const response = await fetch(
+      const response = await apiFetch(
         `/api/jobs/${selectedJobId}/candidates/${entry.candidate_id}/onboarding/tasks/${task.due_day}`,
         { method: 'PATCH' }
       );

@@ -14,6 +14,7 @@ import {
   RefreshCw,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { apiFetch } from '../api';
 
 const STEPS = [
   'Create Job',
@@ -74,8 +75,8 @@ export default function UploadAnalyze() {
   const fetchExistingData = useCallback(async () => {
     try {
       const [jobsRes, candsRes] = await Promise.all([
-        fetch('/api/jobs'),
-        fetch('/api/candidates'),
+        apiFetch('/api/jobs'),
+        apiFetch('/api/candidates'),
       ]);
       if (jobsRes.ok) {
         const jData = await jobsRes.json();
@@ -165,7 +166,7 @@ export default function UploadAnalyze() {
     setErrors({});
     setSuccessMessages({});
     try {
-      const res = await fetch('/api/jobs', {
+      const res = await apiFetch('/api/jobs', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ title: trimmedTitle, jd_text: trimmedJd }),
@@ -196,7 +197,7 @@ export default function UploadAnalyze() {
     setErrors({});
     setSuccessMessages({});
     try {
-      const res = await fetch(`/api/jobs/${activeJobId}/analyze`, {
+      const res = await apiFetch(`/api/jobs/${activeJobId}/analyze`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
       });
@@ -317,7 +318,7 @@ export default function UploadAnalyze() {
       formData.append('name', trimmedName);
       formData.append('email', trimmedEmail);
 
-      const res = await fetch('/api/candidates/upload', {
+      const res = await apiFetch('/api/candidates/upload', {
         method: 'POST',
         body: formData,
       });
@@ -411,7 +412,7 @@ export default function UploadAnalyze() {
       )
     );
     try {
-      const res = await fetch('/api/candidates');
+      const res = await apiFetch('/api/candidates');
       if (!res.ok) {
         throw new Error(`Failed to load candidates (HTTP ${res.status})`);
       }
@@ -421,7 +422,7 @@ export default function UploadAnalyze() {
       );
       if (match) {
         const candidateId = getId(match);
-        const reviewRes = await fetch(`/api/candidates/${candidateId}/review`, {
+        const reviewRes = await apiFetch(`/api/candidates/${candidateId}/review`, {
           method: 'POST',
         });
         const reviewed = await reviewRes.json().catch(() => ({}));
@@ -496,7 +497,7 @@ export default function UploadAnalyze() {
     setErrors({});
     setSuccessMessages({});
     try {
-      const res = await fetch(`/api/jobs/${activeJobId}/evaluate`, {
+      const res = await apiFetch(`/api/jobs/${activeJobId}/evaluate`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(ids),
@@ -585,7 +586,7 @@ export default function UploadAnalyze() {
     setIsProcessing(true);
     setErrors({});
     try {
-      const res = await fetch(`/api/jobs/${jobIdToFetch}/rankings`);
+      const res = await apiFetch(`/api/jobs/${jobIdToFetch}/rankings`);
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         throw new Error(data.detail || `Failed to load rankings (HTTP ${res.status})`);
