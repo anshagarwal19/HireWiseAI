@@ -2,7 +2,6 @@ const API_BASE_URL = (
   import.meta.env.VITE_API_BASE_URL || ""
 ).replace(/\/+$/, "");
 
-// Debugging
 console.log("API BASE URL:", API_BASE_URL);
 
 export const apiFetch = (endpoint, options = {}) => {
@@ -10,10 +9,5 @@ export const apiFetch = (endpoint, options = {}) => {
 
   console.log("API REQUEST:", url);
 
-  return fetch(url, {
-    ...options,
-    headers: {
-      ...options.headers,
-    },
-  });
+  return fetch(url, options);
 };

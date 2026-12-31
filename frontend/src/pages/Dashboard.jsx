@@ -18,7 +18,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { useToast } from '../components/ui';
-
+import { apiFetch } from "../api";
 const SCORE_BUCKETS = [
   { label: '0–20', min: 0, max: 20 },
   { label: '21–40', min: 21, max: 40 },
@@ -233,8 +233,8 @@ export default function Dashboard() {
     setFetchError(null);
     try {
       const [jobsRes, candsRes] = await Promise.all([
-        fetch('/api/jobs'),
-        fetch('/api/candidates'),
+        apiFetch('/api/jobs'),
+        apiFetch('/api/candidates'),
       ]);
 
       if (!jobsRes.ok && !candsRes.ok) {
