@@ -69,6 +69,13 @@ You can also start the frontend from the project root with `npm run dev` and bui
   `VITE_SUPABASE_ANON_KEY` to the project's URL and publishable/anon key. Set backend
   `SUPABASE_URL` to the same project URL. The backend verifies bearer access tokens
   against Supabase signing keys and scopes MongoDB records by the verified Supabase user ID.
+- For signup confirmation emails, set Supabase **Authentication → URL Configuration → Site URL**
+  to `https://hire-wise-ai-45x3.vercel.app` and add that origin (and its `/` URL) to
+  **Redirect URLs**. The production frontend sends this redirect explicitly; local development
+  sends the current local origin. If you use another production domain, set the frontend
+  build variable `VITE_AUTH_REDIRECT_URL` to that deployed URL and add it to Supabase's
+  Redirect URLs, then rebuild. Keep the Supabase confirmation email template using
+  `{{ .ConfirmationURL }}` so the requested redirect is honored.
 - For a one-time migration of existing unowned records, set backend
   `LEGACY_DATA_OWNER_ID` to the intended HR user's Supabase Auth UUID and restart the API.
   Verify the migration log, then remove that variable and restart. Without this explicit

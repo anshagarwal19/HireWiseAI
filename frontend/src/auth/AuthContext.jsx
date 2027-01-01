@@ -2,6 +2,14 @@ import React, { createContext, useContext, useEffect, useMemo, useState } from '
 import { supabase } from './supabase';
 
 const AuthContext = createContext(null);
+const configuredAuthRedirectUrl = import.meta.env.VITE_AUTH_REDIRECT_URL?.trim();
+const productionAuthRedirectUrl = 'https://hire-wise-ai-45x3.vercel.app/';
+
+function getAuthRedirectUrl() {
+  const redirectUrl = configuredAuthRedirectUrl
+    || (import.meta.env.PROD ? productionAuthRedirectUrl : window.location.origin);
+  return new URL(redirectUrl).toString();
+}
 
 export function AuthProvider({ children }) {
   const [session, setSession] = useState(null);
@@ -46,7 +54,7 @@ export function AuthProvider({ children }) {
         const { data, error } = await supabase.auth.signUp({
           email,
           password,
-          options: { emailRedirectTo: window.location.origin },
+          options: { emailRedirectTo: getAuthRedirectUrl() },
         });
         if (error) throw error;
         return data;
